@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niki</title>
+<meta name="description" content="Niki for the web. Chat, attach files and videos, solve maths, write and preview code.">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="vendor/hljs.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side" aria-label="Chats">
+    <div class="top">
+      <a class="mark" href="../index.html" title="Niki home">NIKI</a>
+      <button class="ibtn" id="newBtn2" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+    </div>
+    <input id="search" type="search" placeholder="Search chats" autocomplete="off">
+    <div id="list"></div>
+    <div class="foot">
+      <button class="sbtn" id="settingsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Settings and keys</button>
+      <a class="sbtn" href="../index.html#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Get the Android app</a>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+
+  <main id="main">
+    <header id="bar">
+      <button class="ibtn" id="menuBtn" aria-label="Chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
+      <span class="mark">NIKI</span>
+      <button class="ibtn" id="newBtn" aria-label="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+    </header>
+    <div id="scroll"><div id="thread"></div></div>
+    <button id="down" hidden aria-label="Jump to the latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+
+    <footer id="composer">
+      <div class="box">
+        <div id="att"></div>
+        <textarea id="input" rows="1" placeholder="Ask Niki" aria-label="Message"></textarea>
+        <div class="crow">
+          <div class="rel">
+            <button class="cbtn" id="plus" aria-label="Add" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="pop" id="plusMenu" hidden></div>
+          </div>
+          <button class="cbtn" id="modelChip" aria-haspopup="dialog"><span id="modelLabel">Auto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <span id="modeChips" style="display:flex;gap:6px"></span>
+          <span class="sp"></span>
+          <button class="cbtn" id="mic" aria-label="Speak" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button id="send" aria-label="Send" disabled></button>
+        </div>
+      </div>
+      <div class="fine">Niki can make mistakes. Check important answers.</div>
+    </footer>
+  </main>
+</div>
+
+<input type="file" id="file" multiple hidden>
+
+<dialog id="models" aria-labelledby="mTitle">
+  <div class="dh"><h2 id="mTitle">Choose a model</h2></div>
+  <div class="sb"><input id="mSearch" type="search" placeholder="Search" autocomplete="off"></div>
+  <div id="mlist"></div>
+  <div class="ft"><button class="btn" id="mApply">Apply</button></div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="sTitle">
+  <div class="dh"><h2 id="sTitle">Settings and keys</h2><button class="ibtn" id="sClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="db" id="sBody"></div>
+</dialog>
+
+<dialog id="preview" aria-labelledby="pTitle">
+  <div class="dh"><h2 id="pTitle">Preview</h2><button class="ibtn" id="pClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <iframe id="pFrame" sandbox="allow-scripts allow-forms allow-modals" title="Preview"></iframe>
+</dialog>
+
+<div id="toast" hidden></div>
+
+<script src="vendor/marked.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/hljs.js"></script>
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/auto-render.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
