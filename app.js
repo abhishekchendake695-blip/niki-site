@@ -515,7 +515,7 @@
       else if (lastErr.status === 400 || lastErr.status === 401 || lastErr.status === 403) msg += '\n\nCheck the key in Settings.';
       am.text = text || msg; am.err = !text;
     } else am.text = text;
-    if (!am.text) { c.msgs.pop(); }
+    if (!am.text) { am.text = 'No answer came back. Check your Gemini key in Settings, then try again.'; am.err = true; }
     c.ts = Date.now(); saveChats();
     S.abort = null; setStreaming(false);
     if (S.cur === c) {
@@ -544,13 +544,21 @@
     if (c.msgs.length === 1) c.title = (text || (att[0] && att[0].name) || 'New chat').replace(/\s+/g, ' ').slice(0, 48);
     inp.value = ''; autoGrow(); S.pending = []; renderAtt();
     S.cur = c; LS.set('niki.cur', c.id); saveChats(); renderList();
-    await runAnswer(c, c.msgs.length - 1);
+    try { await runAnswer(c, c.msgs.length - 1); } catch (e) { failSafe(c, e); }
   }
+  function failSafe(c, e) {
+    S.abort = null; setStreaming(false);
+    c.msgs = c.msgs.filter(function (m) { return !m.pending; });
+    c.msgs.push({ role: 'assistant', text: 'Error: ' + (e && e.message || e), err: true, ts: Date.now() });
+    saveChats(); if (S.cur === c) renderThread();
+  }
+  window.addEventListener('unhandledrejection', function (ev) { toast('Error: ' + ((ev.reason && ev.reason.message) || ev.reason)); });
+  window.addEventListener('error', function (ev) { toast('Error: ' + ev.message); });
   async function redo(idx) {
     var c = S.cur; if (!c || S.busy) return;
     var ui = idx - 1; while (ui >= 0 && c.msgs[ui].role !== 'user') ui--;
     if (ui < 0) return;
-    await runAnswer(c, ui);
+    try { await runAnswer(c, ui); } catch (e) { failSafe(c, e); }
   }
 
   // ---------- composer ----------
